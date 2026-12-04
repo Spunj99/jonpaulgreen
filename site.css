@@ -1,0 +1,219 @@
+/* Jon Paul Green - portfolio */
+
+:root {
+  --ink: #111;
+  --muted: #9b9b9b;
+  --bg: #fff;
+  --ratio: 1.4227;                 /* every landscape photo is 1942 x 1365 */
+  --side: 260px;                   /* room kept for the left nav */
+  --top: 92px;                     /* top of the image box */
+  /* image box width: 60% of the page like the mock-ups, never under the nav, never taller than the screen */
+  --W: min(60vw, calc(100vw - var(--side) - 70px), 1300px, calc((100vh - var(--top) - 70px) * var(--ratio)));
+  --H: calc(var(--W) / var(--ratio));
+  --display: "Bebas Neue", "Arial Narrow", sans-serif;
+  --body: Avenir, "Avenir Next", "Nunito Sans", "Segoe UI", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 500 15px/1.5 var(--body);
+}
+a { color: inherit; }
+img { display: block; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* ---------- left nav (desktop) ---------- */
+
+.side {
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  width: var(--side);
+  padding: 44px 0 0 clamp(28px, 5.4vw, 80px);
+  z-index: 10;
+}
+.name {
+  display: inline-block;
+  font: 31px/0.86 var(--display);
+  text-transform: uppercase;
+  text-decoration: none;
+  letter-spacing: 0.005em;
+}
+.menu-btn { display: none; }
+.nav:focus { outline: none; }
+.nav ul { list-style: none; margin: 30px 0 0; padding: 0; }
+.nav a {
+  display: inline-block;
+  font: 23px/1.29 var(--display);
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--muted);
+  transition: color .15s;
+}
+.nav a:hover, .nav a[aria-current="page"] { color: var(--ink); }
+.nav .contact {
+  position: absolute;
+  top: calc(var(--top) + var(--H) - 26px);   /* sits level with the bottom of the image */
+}
+
+/* ---------- main column ---------- */
+
+main {
+  width: var(--W);
+  margin-left: max(var(--side), calc((100vw - var(--W)) / 2));
+  padding: var(--top) 0 90px;
+}
+
+.gallery { position: relative; }
+.stage {
+  position: relative;
+  aspect-ratio: 1942 / 1365;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .35s ease, visibility 0s linear .35s;
+  -webkit-user-drag: none;
+}
+.slide.fill { object-fit: cover; }
+.slide.is-active { opacity: 1; visibility: visible; transition: opacity .35s ease; }
+
+.caption {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 20px;
+  margin-top: 9px;
+}
+.credit { margin: 0; font-size: 11px; font-style: italic; color: #333; }
+.controls { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+.count { margin: 0; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.arrow {
+  position: absolute;
+  top: calc(var(--H) / 2);
+  transform: translateY(-50%);
+  width: 44px; height: 64px;
+  display: grid; place-items: center;
+  color: #777;
+  transition: color .15s;
+}
+.arrow:hover { color: var(--ink); }
+.arrow svg { width: 15px; height: 30px; }
+.arrow.prev { left: -56px; }
+.arrow.next { right: -56px; }
+.single .arrow, .single .count { display: none; }
+
+.text { margin-top: 30px; max-width: 62rem; }
+.text h1 {
+  margin: 0 0 1.1em;
+  font-size: 15px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+.text p { margin: 0 0 1.1em; }
+.text b { font-weight: 800; }
+.text .lines { line-height: 1.45; }
+.text a { text-underline-offset: 3px; text-decoration-thickness: 1px; text-decoration-color: rgba(17,17,17,.25); }
+.text a:hover { text-decoration-color: currentColor; }
+.text .wrap { overflow-wrap: anywhere; }
+
+/* ---------- phones and small tablets ---------- */
+
+@media (max-width: 899px) {
+  :root { --W: calc(100vw - 32px); --top: 0px; }
+
+  .side {
+    position: sticky;
+    bottom: auto;
+    width: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 16px 18px;
+    background: var(--bg);
+  }
+  .name { font-size: 28px; }
+
+  .menu-btn {
+    display: grid;
+    place-items: center;
+    width: 44px; height: 44px;
+    margin-right: -10px;
+    position: relative;
+    z-index: 30;
+  }
+  .menu-btn span, .menu-btn span::before, .menu-btn span::after {
+    content: "";
+    display: block;
+    width: 24px; height: 2px;
+    background: var(--ink);
+    transition: transform .25s, background .25s;
+  }
+  .menu-btn span { position: relative; }
+  .menu-btn span::before { position: absolute; top: -7px; }
+  .menu-btn span::after { position: absolute; top: 7px; }
+  .menu-open .menu-btn span { background: transparent; }
+  .menu-open .menu-btn span::before { transform: translateY(7px) rotate(45deg); }
+  .menu-open .menu-btn span::after { transform: translateY(-7px) rotate(-45deg); }
+
+  .nav {
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    width: min(82vw, 320px);
+    padding: 92px 32px 32px;
+    background: var(--bg);
+    box-shadow: 0 0 40px rgba(0,0,0,.12);
+    transform: translateX(-105%);
+    transition: transform .3s ease, visibility 0s linear .3s;
+    visibility: hidden;
+    overflow-y: auto;
+    z-index: 25;
+    display: flex;
+    flex-direction: column;
+  }
+  .menu-open .nav { transform: none; visibility: visible; transition: transform .3s ease; }
+  .nav ul { margin: 0; }
+  .nav a { font-size: 34px; line-height: 1.25; padding: 2px 0; }
+  .nav .contact { position: static; margin-top: 28px; }
+
+  .scrim {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,.35);
+    opacity: 0; visibility: hidden;
+    transition: opacity .3s, visibility 0s linear .3s;
+    z-index: 20;
+  }
+  .menu-open .scrim { opacity: 1; visibility: visible; transition: opacity .3s; }
+  .menu-open { overflow: hidden; }
+
+  main { margin: 0 16px; padding: 0 0 64px; }
+
+  .caption { align-items: center; margin-top: 4px; }
+  .arrow {
+    position: static;
+    transform: none;
+    width: 40px; height: 40px;
+  }
+  .arrow svg { width: 11px; height: 22px; }
+  .arrow.prev { order: -1; }
+  .text { margin-top: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; }
+}
